@@ -1,0 +1,33 @@
+# Git ignore
+
+# 依赖目录
+node_modules/
+
+# 构建输出
+dist/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# Cloudflare 相关
+.dev.vars
+.wrangler/
+
+# IDE 配置
+.vscode/
+.idea/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 锁文件
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

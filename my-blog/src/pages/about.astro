@@ -1,0 +1,40 @@
+---
+/**
+ * about.astro - Fuwari风格的关于页面
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于" description="了解关于我的更多信息">
+  <article class="article-container">
+    <header class="article-header">
+      <h1 class="article-title">关于我</h1>
+    </header>
+
+    <div class="article-content">
+      <p>
+        你好！我是一名热爱技术的中文开发者，专注于现代前端框架和 Web 开发技术。
+        我喜欢通过博客分享我的学习心得和项目经验。
+      </p>
+
+      <h2>技术栈</h2>
+      <ul>
+        <li>前端框架：Astro, React, Vue</li>
+        <li>样式方案：Tailwind CSS</li>
+        <li>后端技术：Node.js, Cloudflare Workers</li>
+        <li>开发工具：TypeScript, VS Code, Git</li>
+      </ul>
+
+      <h2>兴趣爱好</h2>
+      <p>
+        除了编程，我还喜欢阅读技术博客、关注互联网最新动态，
+        以及探索新技术带来的无限可能。
+      </p>
+
+      <h2>联系方式</h2>
+      <p>
+        如果你有任何问题或合作意向，欢迎通过 <a href="/contact">联系页面</a> 与我取得联系。
+      </p>
+    </div>
+  </article>
+</BaseLayout>

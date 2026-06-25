@@ -1,0 +1,9 @@
+﻿D:\node\npm.cmd : npm warn using --force Recommended protections disabled.
+所在位置 行:1 字符: 121
++ ... lo\my-blog; D:\node\npm.cmd install --registry=https://registry.npmmi ..
+.
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn using ...tions disabled 
+   .:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

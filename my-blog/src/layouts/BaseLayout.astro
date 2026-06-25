@@ -1,0 +1,37 @@
+---
+/**
+ * BaseLayout.astro - 基础布局组件
+ * 提供全局头部、底部和主内容区域的统一布局结构
+ */
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = '一个基于 Astro 的个人博客' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | 我的博客</title>
+    <!-- 安全防护：防止点击劫持 -->
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <!-- 安全防护：XSS 防护 -->
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1 container mx-auto px-4 py-8">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

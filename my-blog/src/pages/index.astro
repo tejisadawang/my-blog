@@ -1,0 +1,60 @@
+---
+/**
+ * index.astro - Fuwari风格的首页
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = await getCollection('blog', ({ data }) => {
+  return !data.draft;
+});
+posts.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<BaseLayout title="首页" description="欢迎访问我的个人博客">
+  <div class="page-title">
+    <h1>最新文章</h1>
+    <p>分享我的技术见解和生活感悟</p>
+  </div>
+
+  <div>
+    {posts.length === 0 ? (
+      <p class="text-center" style="color: var(--color-secondary); padding: 3rem 0;">
+        暂无文章
+      </p>
+    ) : (
+      <div>
+        {posts.map((post) => (
+          <article class="post-card">
+            <h2 class="post-card-title">
+              <a href={`/blog/${post.slug}`}>
+                {post.data.title}
+              </a>
+            </h2>
+            <p class="post-card-desc">
+              {post.data.description}
+            </p>
+            <div class="post-card-meta">
+              <time datetime={post.data.publishDate.toISOString()}>
+                {post.data.publishDate.toLocaleDateString('zh-CN', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </time>
+              {post.data.tags && post.data.tags.length > 0 && (
+                <div class="post-tags">
+                  {post.data.tags.map((tag) => (
+                    <span class="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

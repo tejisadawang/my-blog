@@ -1,0 +1,60 @@
+---
+/**
+ * [...slug].astro - Fuwari风格的文章详情页
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => {
+    return !data.draft;
+  });
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="article-container">
+    <header class="article-header">
+      <h1 class="article-title">
+        {post.data.title}
+      </h1>
+      <div class="article-meta">
+        <time datetime={post.data.publishDate.toISOString()}>
+          发布于 {post.data.publishDate.toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          })}
+        </time>
+        {post.data.tags && post.data.tags.length > 0 && (
+          <div class="post-tags">
+            {post.data.tags.map((tag) => (
+              <span class="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+      <p class="article-desc">
+        {post.data.description}
+      </p>
+    </header>
+
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <a href="/" class="back-btn">
+      ← 返回首页
+    </a>
+  </article>
+</BaseLayout>

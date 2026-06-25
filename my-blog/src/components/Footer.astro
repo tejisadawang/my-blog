@@ -1,0 +1,31 @@
+---
+/**
+ * Footer.astro - Fuwari风格的页脚
+ */
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <ul class="footer-links">
+        <li>
+          <a href="/" class="footer-link">
+            首页
+          </a>
+        </li>
+        <li>
+          <a href="/about" class="footer-link">
+            关于
+          </a>
+        </li>
+        <li>
+          <a href="/contact" class="footer-link">
+            联系
+          </a>
+        </li>
+      </ul>
+      <p>&copy; {currentYear} 我的博客. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

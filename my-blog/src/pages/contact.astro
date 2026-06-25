@@ -1,0 +1,33 @@
+---
+/**
+ * contact.astro - Fuwari风格的联系页面
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="联系" description="与我取得联系">
+  <article class="article-container">
+    <header class="article-header">
+      <h1 class="article-title">联系我</h1>
+    </header>
+
+    <div class="article-content">
+      <h2>联系方式</h2>
+      <ul>
+        <li>📧 电子邮件：hello@example.com</li>
+        <li>📍 所在地：中国</li>
+      </ul>
+
+      <h2>发送消息</h2>
+      <p>
+        这是一个静态博客，暂不支持后端表单处理。
+        你可以通过以下方式联系我：
+      </p>
+      <ul>
+        <li>发送电子邮件</li>
+        <li>在社交媒体上关注我</li>
+        <li>在文章下方留言</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
